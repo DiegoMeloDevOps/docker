@@ -1,0 +1,30 @@
+# versão do yaml
+version: "3.9"  
+# serviço que irá virar um container
+services: 
+# nome do serviço
+  mongodb:
+# nome da imagem
+    image: mongo:4.4.6
+    container_name: meu-mongo
+# nome da rede que o container vai irá se comunicar
+    networks:
+      - compose-bridge
+
+  alurabooks:
+    image: aluradocker/alura-books:1.0
+    container_name: alurabooks
+    networks:
+      - compose-bridge
+# a porta que container ira comunicar com a porta do host
+    ports:
+      - 3000:3000
+# o container depende do inicio da construção do container do mongodb
+    depends_on:
+      - mongodb
+
+# a rede precisa ser declarada no final do arquivo docker-compose.yaml
+networks:
+  # nome da rede e seu tipo : bridge
+  compose-bridge:
+    driver: bridge
